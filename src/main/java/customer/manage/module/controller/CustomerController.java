@@ -26,26 +26,26 @@ public class CustomerController {
     @PostMapping
     public MethodResult<CustomerResponse> createCustomer(@Valid @RequestBody CreateCustomerRequest request){
         CustomerResponse response = customerService.createCustomer(request);
-        return new MethodResult(response, "Create customer successfully", true, true, 1);
+        return new MethodResult<CustomerResponse>(response, "Create customer successfully", true, true, 1);
     }
 
     @PutMapping("/{customerId}")
     public MethodResult<CustomerResponse> updateCustomer(@PathVariable Long customerId, @RequestBody UpdateCustomerRequest request){
         CustomerResponse response = customerService.updateCustomer(customerId, request);
-        return new MethodResult(response, "Update customer successfully", true, true, 1);
+        return new MethodResult<CustomerResponse>(response, "Update customer successfully", true, true, 1);
     }
     // ** @PathVariable là 1 anotation lấy thông tin dựa trên id
 
     @GetMapping("/{customerId}")
     public MethodResult<CustomerResponse> getCustomer(@PathVariable Long customerId){
         CustomerResponse response = customerService.getCustomer(customerId);
-        return new MethodResult(response, "Get customer successfully", true, true, 1);
+        return new MethodResult<CustomerResponse>(response, "Get customer successfully", true, true, 1);
     }
 
     @GetMapping
     public MethodResult<List<CustomerResponse>> getListCustomer(){
         List<CustomerResponse> response = customerService.getListCustomer();
-        return new MethodResult(response, "Get list customer successfully", true, true,response.size());
+        return new MethodResult<List<CustomerResponse>>(response, "Get list customer successfully", true, true,response.size());
     }
 
     @DeleteMapping("/{customerId}")
@@ -57,7 +57,7 @@ public class CustomerController {
     @PostMapping("/{search}")
     public MethodResult<List<CustomerResponse>> searchListCustomer(@RequestBody CustomerSearchRequest request){
         List<CustomerResponse> response = customerService.searchListCustomer(request);
-        return new MethodResult( response, "Search customer successfully", true, true, 0);
+        return new MethodResult<List<CustomerResponse>>( response, "Search customer successfully", true, true, 0);
     }
 
 }
